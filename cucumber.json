@@ -1,0 +1,65 @@
+{
+  "default": {
+    "requireModule": [
+      "ts-node/register"
+    ],
+    "require": [
+      "src/support/**/*.ts",
+      "src/hooks/**/*.ts",
+      "step-definitions/**/*.ts"
+    ],
+    "paths": [
+      "features/**/*.feature"
+    ],
+    "format": [
+      "progress-bar",
+      "@cucumber/pretty-formatter",
+      "json:reports/cucumber-report.json",
+      "html:reports/cucumber-report.html",
+      "allure-cucumberjs/reporter"
+    ],
+    "formatOptions": {
+      "snippetInterface": "async-await"
+    },
+    "parallel": 2
+  },
+  "smoke": {
+    "requireModule": [
+      "ts-node/register"
+    ],
+    "require": [
+      "src/support/**/*.ts",
+      "src/hooks/**/*.ts",
+      "step-definitions/**/*.ts"
+    ],
+    "paths": [
+      "features/**/*.feature"
+    ],
+    "tags": "@smoke",
+    "format": [
+      "progress-bar",
+      "json:reports/smoke-report.json"
+    ],
+    "publishQuiet": true
+  },
+  "api": {
+    "requireModule": [
+      "ts-node/register"
+    ],
+    "require": [
+      "src/support/**/*.ts",
+      "src/hooks/**/*.ts",
+      "step-definitions/**/*.ts"
+    ],
+    "paths": [
+      "features/api/**/*.feature",
+      "features/ui/**/*.feature",
+      "features/**/*.feature"
+    ],
+    "format": [
+      "progress-bar",
+      "json:reports/api-report.json"
+    ],
+    "publishQuiet": true
+  }
+}

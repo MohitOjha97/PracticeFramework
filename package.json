@@ -1,0 +1,33 @@
+{
+  "name": "automationexercise-playwright-cucumber",
+  "version": "1.0.0",
+  "description": "Full-stack BDD automation framework for automationexercise.com using Playwright + Cucumber + TypeScript",
+  "scripts": {
+    "test": "cucumber-js",
+    "test:ui": "cucumber-js --tags @ui",
+    "test:api": "cucumber-js --tags @api",
+    "test:smoke": "cucumber-js --tags @smoke",
+    "test:regression": "cucumber-js --tags @regression",
+    "test:headed": "HEADLESS=false cucumber-js",
+    "test:report": "cucumber-js && npm run report:generate",
+    "report:generate": "node src/support/generateReport.ts",
+    "lint": "eslint src --ext .ts",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@playwright/test": "^1.44.0",
+    "playwright": "^1.44.0"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^10.8.0",
+    "@cucumber/html-formatter": "^21.3.0",
+    "@cucumber/pretty-formatter": "^1.0.1",
+    "@types/node": "^20.13.0",
+    "allure-cucumberjs": "^3.0.0",
+    "allure-playwright": "^3.0.0",
+    "dotenv": "^16.4.5",
+    "multiple-cucumber-html-reporter": "^3.7.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  }
+}

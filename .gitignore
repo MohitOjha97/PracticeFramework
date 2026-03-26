@@ -1,0 +1,9 @@
+node_modules/
+dist/
+reports/
+allure-results/
+allure-report/
+.env
+*.zip
+*.mp4
+*.webm
