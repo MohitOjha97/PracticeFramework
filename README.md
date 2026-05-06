@@ -1132,3 +1132,148 @@ npx tsc --noEmit
 
 *Built with ❤️ using Playwright + Cucumber + TypeScript*
 *Website under test: [automationexercise.com](https://automationexercise.com)*
+
+---
+
+## 19. New Test Types – Quick Reference
+
+### ♿ Accessibility Testing (axe-core / WCAG 2.1)
+
+Runs automated WCAG 2.1 A and AA audits using axe-core on every key page.
+
+```bash
+# Run accessibility tests
+npm run test:a11y
+
+# Or with the profile
+npx cucumber-js --profile a11y
+```
+
+**What it checks:** Missing alt text, insufficient colour contrast, missing form labels, keyboard trapping, incorrect ARIA roles, missing landmark regions, and 50+ other WCAG rules.
+
+**Impact levels axe-core reports:**
+- `critical` – must fix (fails the test by default)
+- `serious` – should fix (logged as a warning, not a hard fail – edit `accessibility.steps.ts` to make it fail)
+- `moderate` / `minor` – reported but not flagged
+
+---
+
+### 🖼️ Visual Regression Testing
+
+Catches unintended UI changes by comparing screenshots to saved baselines.
+
+```bash
+# FIRST RUN – creates baselines (always passes)
+npm run test:visual
+
+# SUBSEQUENT RUNS – compares to baselines
+npm run test:visual
+
+# Reset a baseline (forces re-capture on next run)
+rm visual-baselines/home-page.png
+```
+
+Baselines are saved in `visual-baselines/`. **Commit this folder to Git** so your whole team shares the same reference. Diff images go to `reports/visual-diffs/`.
+
+---
+
+### ⚡ Performance Testing (Web Vitals)
+
+Measures real browser performance timings using `window.performance.timing`.
+
+```bash
+npm run test:performance
+```
+
+**Metrics collected:**
+| Metric | Description | Default threshold |
+|--------|-------------|------------------|
+| TTFB | Time to First Byte | < 3000ms |
+| DOM Content Loaded | HTML parsed + deferred JS run | < 5000ms |
+| Full Page Load | All resources loaded | < 8000ms |
+| Network request count | All HTTP requests | < 100 |
+| API response time | Per endpoint | < 5000ms |
+
+Adjust thresholds in the `.feature` file.
+
+---
+
+### 🌐 Network Interception & Mocking
+
+Tests edge cases that the live API cannot produce on demand.
+
+```bash
+npm run test:network
+```
+
+**Scenarios covered:**
+- Mock the products API to return an empty list → verify UI doesn't crash
+- Mock the API to return HTTP 500 → verify graceful degradation
+- Simulate slow network (4s delay) → verify timeout handling
+- Block all image requests → verify text content still renders
+- Capture real API responses and assert on them
+- Monitor outgoing requests to verify search calls the right endpoint
+
+---
+
+### 📱 Mobile & Responsive Testing
+
+Emulates real device hardware (viewport, touch, user-agent) using Playwright's built-in device registry.
+
+```bash
+npm run test:mobile
+```
+
+**Devices tested:** iPhone 12, Pixel 5, iPad
+
+**What is checked:**
+- No horizontal scroll overflow on mobile
+- Navigation is accessible (hamburger or nav list)
+- Forms are usable (fields visible and within viewport)
+- Core journeys (add to cart, login) work with touch events
+
+---
+
+### 📊 All reports in one place
+
+After any test run:
+
+```
+reports/
+├── cucumber-report.html      ← Main report (open in browser)
+├── html-report/index.html    ← Rich multi-cucumber report (npm run report:generate)
+├── a11y-report.json
+├── visual-report.json
+├── performance-report.json
+├── mobile-report.json
+├── network-report.json
+├── screenshots/              ← Failure screenshots (auto-attached to report)
+├── videos/                   ← Test videos
+└── traces/                   ← Playwright traces (open with: npx playwright show-trace <file>)
+```
+
+---
+
+## 20. Complete npm scripts reference
+
+```bash
+npm test                    # All tests (parallel)
+npm run test:smoke          # @smoke tagged tests only
+npm run test:regression     # @regression tagged tests only
+npm run test:ui             # All UI tests
+npm run test:api            # All API tests
+npm run test:a11y           # Accessibility audit (WCAG 2.1)
+npm run test:visual         # Visual regression (screenshot diff)
+npm run test:performance    # Web Vitals + API SLA
+npm run test:mobile         # Mobile/responsive (device emulation)
+npm run test:network        # Network mocking & interception
+npm run test:headed         # Visible browser (all platforms, uses cross-env)
+npm run test:report         # Run all tests then generate HTML report
+npm run report:generate     # Generate HTML report from existing JSON
+npm run report:allure       # Open Allure report server
+npm run report:allure:open  # Open previously generated Allure report
+npm run lint                # Check TypeScript code quality
+npm run lint:fix            # Auto-fix lint issues
+npm run type-check          # TypeScript type checking (no emit)
+npm run clean               # Delete reports/, allure-results/, dist/
+```

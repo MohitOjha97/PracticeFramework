@@ -61,5 +61,95 @@
       "json:reports/api-report.json"
     ],
     "publishQuiet": true
+  },
+  "a11y": {
+    "requireModule": [
+      "ts-node/register"
+    ],
+    "require": [
+      "src/hooks/**/*.ts",
+      "step-definitions/**/*.ts"
+    ],
+    "paths": [
+      "features/ui/accessibility.feature"
+    ],
+    "format": [
+      "progress-bar",
+      "json:reports/a11y-report.json"
+    ],
+    "publishQuiet": true,
+    "parallel": 1
+  },
+  "visual": {
+    "requireModule": [
+      "ts-node/register"
+    ],
+    "require": [
+      "src/hooks/**/*.ts",
+      "step-definitions/**/*.ts"
+    ],
+    "paths": [
+      "features/ui/visual_regression.feature"
+    ],
+    "format": [
+      "progress-bar",
+      "json:reports/visual-report.json"
+    ],
+    "publishQuiet": true,
+    "parallel": 1
+  },
+  "performance": {
+    "requireModule": [
+      "ts-node/register"
+    ],
+    "require": [
+      "src/hooks/**/*.ts",
+      "step-definitions/**/*.ts"
+    ],
+    "paths": [
+      "features/ui/performance.feature"
+    ],
+    "format": [
+      "progress-bar",
+      "json:reports/performance-report.json"
+    ],
+    "publishQuiet": true,
+    "parallel": 1
+  },
+  "mobile": {
+    "requireModule": [
+      "ts-node/register"
+    ],
+    "require": [
+      "src/hooks/**/*.ts",
+      "step-definitions/**/*.ts"
+    ],
+    "paths": [
+      "features/ui/mobile.feature"
+    ],
+    "format": [
+      "progress-bar",
+      "json:reports/mobile-report.json"
+    ],
+    "publishQuiet": true,
+    "parallel": 1
+  },
+  "network": {
+    "requireModule": [
+      "ts-node/register"
+    ],
+    "require": [
+      "src/hooks/**/*.ts",
+      "step-definitions/**/*.ts"
+    ],
+    "paths": [
+      "features/ui/network.feature"
+    ],
+    "format": [
+      "progress-bar",
+      "json:reports/network-report.json"
+    ],
+    "publishQuiet": true,
+    "parallel": 1
   }
 }

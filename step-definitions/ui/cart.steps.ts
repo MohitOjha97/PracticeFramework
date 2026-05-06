@@ -35,7 +35,8 @@ When('I click {string}', async function (this: CustomWorld, btnText: string) {
 When('I continue shopping', async function (this: CustomWorld) {
   const btn = this.page.locator('button:has-text("Continue Shopping")');
   await btn.click();
-  await this.page.waitForTimeout(500);
+  // Wait for the modal to be hidden rather than using a fixed delay
+  await this.page.locator('#cartModal').waitFor({ state: 'hidden' }).catch(() => {});
 });
 
 When('I view the cart', async function (this: CustomWorld) {
@@ -67,7 +68,11 @@ When('I remove the first cart item', async function (this: CustomWorld) {
 When('I click proceed to checkout', async function (this: CustomWorld) {
   const cart = new CartPage(this.page);
   await cart.proceedToCheckout();
-  await this.page.waitForTimeout(800);
+  // Wait for either the modal or a page navigation – whichever comes first
+  await Promise.race([
+    this.page.locator('#checkoutModal').waitFor({ state: 'visible' }).catch(() => {}),
+    this.page.waitForURL(/.*checkout.*/).catch(() => {}),
+  ]);
 });
 
 // ── Assertions ────────────────────────────────────────────────────────────────
@@ -96,9 +101,8 @@ Then('the cart should contain at least {int} product', async function (
 
 Then('the cart should be empty', async function (this: CustomWorld) {
   const cart = new CartPage(this.page);
-  // After removing last item, the empty cart message should appear
-  // OR the table rows drop to 0
-  await this.page.waitForTimeout(1000);
+  // After removing last item the page re-renders — wait for the row to detach
+  await this.page.locator('tbody tr').first().waitFor({ state: 'detached' }).catch(() => {});
   const rows = await cart.cartRows.count();
   expect(rows).toBe(0);
 });

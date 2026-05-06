@@ -72,6 +72,14 @@ export class CustomWorld extends World {
     });
   }
 
+
+  /**
+   * Removes all route intercepts registered during the scenario.
+   */
+  async clearRoutes(): Promise<void> {
+    if (this.page) await this.page.unrouteAll({ behavior: "ignoreErrors" } as any);
+  }
+
   /**
    * Closes browser and API context. Called in the After hook.
    */

@@ -88,13 +88,15 @@ Then('I should see the subscription success message', async function (this: Cust
 When('I scroll to the bottom of the page', async function (this: CustomWorld) {
   const home = new HomePage(this.page);
   await home.scrollToBottom();
-  await this.page.waitForTimeout(500);
+  // Wait for the scroll-to-top button to become visible (confirms bottom reached)
+  await home.scrollToTopBtn.waitFor({ state: 'visible' }).catch(() => {});
 });
 
 When('I click the scroll to top button', async function (this: CustomWorld) {
   const home = new HomePage(this.page);
   await home.scrollToTop();
-  await this.page.waitForTimeout(800);
+  // Wait until scrollY is near zero rather than a fixed delay
+  await this.page.waitForFunction(() => window.scrollY < 100);
 });
 
 Then('the page should scroll to the top', async function (this: CustomWorld) {
